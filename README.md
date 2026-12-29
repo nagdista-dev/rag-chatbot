@@ -11,7 +11,7 @@ along with the user's question.
 ## How it works
 
 1. **Ingestion** (`src/ingestion/`) — loads every `.txt` file in `data/`,
-   splits it into small chunks (chunk size 25, overlap 10), embeds the chunks
+   splits it into chunks (chunk size 500, overlap 50), embeds the chunks
    with Google's `gemini-embedding-2`, and stores them in ChromaDB
    (`data/chroma_db/`).
 2. **Retrieval** (`src/retrievel/retriever.py`) — asks for the user's question
@@ -19,7 +19,7 @@ along with the user's question.
 3. **Answering** (`src/prompts/main_prompts.py`, `src/llms/groq.py`) — the
    retrieved chunks and the question are inserted into a prompt template
    (the model is told to say "I don't know" if the answer isn't in the context)
-   and sent to Groq's `qwen/qwen3-32b` model.
+   and sent to Groq's `qwen/qwen3.8-27b` model.
 
 ## Tech stack
 
@@ -74,7 +74,9 @@ uv run python main.py
 
 > `.env` is listed in `.gitignore`, so your keys are never committed.
 > `data/chroma_db/` is also generated at runtime and git-ignored — it is
-> rebuilt from the `.txt` files in `data/` on each run.
+> built once from the `.txt` files in `data/` and then reused on later runs
+> (re-embedding every run would quickly exceed Google's free-tier quota).
+> Delete that folder if you change the files in `data/` or the chunk settings.
 
 ## Example questions
 

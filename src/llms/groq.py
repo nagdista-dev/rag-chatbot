@@ -1,3 +1,3 @@
 from langchain_groq import ChatGroq
 
-llm = ChatGroq(model = "qwen/qwen3-32b");
+llm = ChatGroq(model = "qwen/qwen3.8-27b");
