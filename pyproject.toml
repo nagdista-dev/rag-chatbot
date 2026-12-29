@@ -1,0 +1,27 @@
+[project]
+name = "rag-chatbot"
+version = "0.1.0"
+description = "RAG chatbot that answers questions from a local knowledge base using LangChain, ChromaDB, Google embeddings, and Groq"
+readme = "README.md"
+authors = [
+    { name = "Mahmoud Alnagdy", email = "nagdista-dev@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "docx2txt>=0.10",
+    "langchain-chroma>=1.2.0",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.9.6",
+    "langchain-google-genai>=4.6.1",
+    "langchain-groq>=1.2.1",
+    "langchain-text-splitters>=1.2.0",
+    "pypdf>=7.4.2",
+    "python-dotenv>=1.2.5",
+]
+
+[tool.uv]
+package = false
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
