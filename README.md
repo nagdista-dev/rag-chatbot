@@ -84,11 +84,28 @@ uv run python main.py
 - "Where are your branches?"
 - "What is the warranty policy?"
 
-## What I learned / next steps
+## My learning journey
 
-- How a RAG pipeline differs from a plain LLM call (retrieve first, then answer)
-- Chunking trade-offs (small chunks = precise retrieval, less surrounding context)
-- Vector stores and embeddings with ChromaDB + LangChain
+This is my first project, and I'm using this repo to document the journey —
+not just the finished code, but also the mistakes I hit along the way:
+
+- Built my first end-to-end RAG pipeline: load `.txt` files → split into
+  chunks → embed with Google → store in ChromaDB → retrieve top-3 → answer
+  with Groq. Now I understand how RAG differs from a plain LLM call
+  (retrieve first, then answer from that context).
+- Learned the basics of `uv`: it's `uv run python main.py`, not
+  `uv main.py`, and a script-style project like this one needs
+  `[tool.uv] package = false` instead of pretending to be a library package.
+- Hit Google's `429 RESOURCE_EXHAUSTED` quota error: with `chunk_size=25`
+  one run produced 237 chunks, and re-embedding them on every run burned
+  through the free tier's 100 embed requests/minute. Fix: bigger chunks
+  (500 → 13 chunks) and building the ChromaDB once, then reusing it.
+- Hit Groq's `404 model_not_found` error: the model `qwen/qwen3-32b` is no
+  longer available. Fix: check which models your account can actually use,
+  then switch (here, to `qwen/qwen3.8-27b`).
+- Learned to read a traceback from the bottom line up, and to tell apart
+  quota errors (429), missing models (404), and wrong commands — they look
+  scary at first, but each one points at exactly where the problem is.
 
 Ideas to improve it next: a proper chat loop instead of a single question,
 streaming answers, a web UI, and packaging the `src/` modules into an
